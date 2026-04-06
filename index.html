@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Payoff Calculator | DebtFreeCalc</title>
+    <meta name="description" content="Use our free credit card payoff calculator to find your debt-free date, explore strategies, and see how much interest you can save.">
+    <meta property="og:type" content="website">
+<meta property="og:url" content="https://debt-free-calc.netlify.app/">
+<meta property="og:title" content="Credit Card Payoff Calculator | DebtFreeCalc">
+<meta property="og:description" content="Find your exact debt-free date. Adjust your monthly payments to see how quickly you can eliminate your debt and how much interest you can save.">
+<meta property="og:image" content="https://debt-free-calc.netlify.app/social-share.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://debt-free-calc.netlify.app/">
+<meta name="twitter:title" content="Credit Card Payoff Calculator | DebtFreeCalc">
+<meta name="twitter:description" content="Find your exact debt-free date. Adjust your monthly payments to see how quickly you can eliminate your debt and how much interest you can save.">
+<meta name="twitter:image" content="https://debt-free-calc.netlify.app/social-share.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    
+    
+    
+    
+    <link rel="stylesheet" href="tailwind.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "Is credit card interest compounded daily or monthly?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most credit card issuers compound interest on a daily basis using the average daily balance method. This means interest is added to your principal daily, increasing the total amount that accrues interest the following day."
+        }
+      }, {
+        "@type": "Question",
+        "name": "How does making extra payments affect my timeline?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Making extra payments directly reduces your principal balance faster. Because interest is calculated based on your balance, lowering it quickly means you pay less interest over time and reach your debt-free date months or even years sooner."
+        }
+      }, {
+        "@type": "Question",
+        "name": "What is the difference between the Debt Snowball and Debt Avalanche methods?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Debt Snowball method focuses on paying off the smallest balances first to build momentum. The Debt Avalanche method targets the highest interest rate debt first, which ultimately saves you the most money in interest payments."
+        }
+      }]
+    }
+    </script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+</head>
+<body class="bg-light text-gray-800 antialiased selection:bg-emerald selection:text-white">
+
+    <header class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-xl font-bold tracking-tight text-navy">
+                        Debt<span class="text-emerald">Free</span>Calc
+                    </a>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#calculator" class="text-sm font-medium text-gray-600 hover:text-emerald transition-colors">Calculator</a>
+                    <a href="#strategies" class="text-sm font-medium text-gray-600 hover:text-emerald transition-colors">Strategies</a>
+                    <a href="#faq" class="text-sm font-medium text-gray-600 hover:text-emerald transition-colors">FAQ</a>
+                </nav>
+                <div class="flex items-center">
+                    <a href="#calculator" class="hidden md:inline-flex items-center justify-center px-5 py-2 border border-transparent text-sm font-bold rounded-md text-white bg-navy hover:bg-navyLight transition-colors shadow-md shadow-navy/20">
+                        Calculate Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-16">
+        
+        <section id="calculator" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-navy tracking-tight mb-4">
+                    Credit Card Payoff Calculator
+                </h1>
+                <p class="text-lg text-gray-600">
+                    Find your exact debt-free date. Adjust your monthly payments below to see how quickly you can eliminate your debt and how much interest you can save.
+                </p>
+            </div>
+
+            <div class="w-full max-w-4xl mx-auto mb-10 flex justify-center items-center overflow-hidden">
+   <!-- <a href="https://rs3designz--leadsclick.thrivecart.com/kdspy-v5/" target="_blank"><img src="https://spark.thrivecart.com/1280x0/https%3A%2F%2Fthrivecart.s3.amazonaws.com%2Fuser_assets%2FMF3ST16R%2Fproducts%2F33%2F80342728x90-1568886613.gif" alt="KDSPY Pro" /></a> !-->
+</div>
+
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <div class="lg:col-span-4 bg-white p-6 sm:p-8 rounded-2xl shadow-xl border border-gray-100 lg:sticky lg:top-24">
+                    <h2 class="text-xl font-bold text-navy mb-6">Your Debt Details</h2>
+                    
+                    <form id="payoff-form" class="space-y-8">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label for="balance" class="block text-sm font-semibold text-gray-700">Current Balance</label>
+                                <span class="text-sm font-bold text-navy" id="balance-display">$5,000</span>
+                            </div>
+                            <input type="range" id="balance-slider" min="100" max="50000" step="100" value="5000" class="mb-4">
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <span class="text-gray-500 font-medium">$</span>
+                                </div>
+                                <input type="number" id="balance" value="5000" min="1" step="0.01" class="pl-8 block w-full border-gray-300 rounded-md border p-3 focus:ring-emerald focus:border-emerald font-medium transition-shadow outline-none focus:ring-2 focus:ring-opacity-50" required>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label for="apr" class="block text-sm font-semibold text-gray-700">Interest Rate (APR)</label>
+                                <span class="text-sm font-bold text-navy" id="apr-display">19.99%</span>
+                            </div>
+                            <input type="range" id="apr-slider" min="1" max="35" step="0.1" value="19.99" class="mb-4">
+                            <div class="relative">
+                                <input type="number" id="apr" value="19.99" min="0" step="0.01" class="block w-full border-gray-300 rounded-md border p-3 focus:ring-emerald focus:border-emerald font-medium transition-shadow outline-none focus:ring-2 focus:ring-opacity-50" required>
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                    <span class="text-gray-500 font-medium">%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label for="payment" class="block text-sm font-semibold text-gray-700">Monthly Payment</label>
+                                <span class="text-sm font-bold text-emerald" id="payment-display">$200</span>
+                            </div>
+                            <input type="range" id="payment-slider" min="10" max="5000" step="10" value="200" class="mb-4">
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <span class="text-gray-500 font-medium">$</span>
+                                </div>
+                                <input type="number" id="payment" value="200" min="1" step="0.01" class="pl-8 block w-full border-gray-300 rounded-md border p-3 focus:ring-emerald focus:border-emerald font-bold text-navy transition-shadow outline-none focus:ring-2 focus:ring-opacity-50" required>
+                            </div>
+                            
+                            <div id="payment-warning" class="mt-4 p-3 bg-red-50 border border-red-200 rounded-md hidden">
+                                <div class="flex">
+                                    <svg class="h-5 w-5 text-red-400 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <p class="text-sm text-red-700">Your payment is less than the monthly interest. You will never pay off this debt.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-8 space-y-6">
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="bg-navy p-6 rounded-2xl shadow-lg text-white border border-navyLight relative overflow-hidden">
+                            <div class="absolute -right-10 -top-10 w-32 h-32 bg-white opacity-5 rounded-full pointer-events-none"></div>
+                            <h3 class="text-sm font-semibold text-gray-300 mb-1 uppercase tracking-wider">Time to Debt-Free</h3>
+                            <div class="flex items-baseline gap-2">
+                                <span id="result-months" class="text-5xl font-extrabold text-emerald">0</span>
+                                <span class="text-xl font-medium text-gray-200">Months</span>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-navyLight">
+                                <p class="text-sm text-gray-300">Estimated payoff date:</p>
+                                <p id="result-date" class="text-lg font-bold text-white">-</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-200">
+                            <h3 class="text-sm font-semibold text-gray-500 mb-1 uppercase tracking-wider">Total Interest Paid</h3>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-3xl font-bold text-gray-400">$</span>
+                                <span id="result-interest" class="text-5xl font-extrabold text-navy">0</span>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-gray-100">
+                                <p class="text-sm text-gray-500">Total cost (Principal + Interest):</p>
+                                <p id="result-total-cost" class="text-lg font-bold text-gray-800">-</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-200 relative">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold text-navy">Balance Trajectory</h3>
+                            <span class="text-xs font-semibold bg-emerald/10 text-emerald px-3 py-1 rounded-full">Interactive</span>
+                        </div>
+                        <div class="h-80 w-full">
+                            <canvas id="payoffChart"></canvas>
+                        </div>
+                    </div>
+
+ <!-- <div class="w-full h-[250px] ad-placeholder rounded-2xl shadow-sm mt-8">
+                        <span>Native Advertisement <br> <span class="text-xs font-normal">High Intent Zone (e.g., Debt Consolidation Loans)</span></span> 
+                    </div> !-->
+
+                </div>
+            </div>
+        </section>
+
+        <section id="strategies" class="mt-24 py-20 bg-white border-t border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                    
+                    <div class="lg:col-span-2 prose prose-lg max-w-none text-gray-700">
+                        <h2 class="text-3xl font-extrabold text-navy mb-6">Accelerate Your Path to Zero Debt</h2>
+                        <p class="mb-6 text-lg">
+                            Seeing the mathematics behind your debt is the first step toward financial independence. Using a credit card payoff calculator helps you understand exactly how interest accumulates. To accelerate your timeline, consider utilizing one of these proven repayment methods.
+                        </p>
+                        
+                        <div class="bg-light p-6 rounded-xl border border-gray-100 mb-8">
+                            <h3 class="text-xl font-bold text-navy mb-3 flex items-center">
+                                <svg class="w-6 h-6 text-emerald mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                                The Debt Avalanche Method
+                            </h3>
+                            <p class="text-base m-0">
+                                The Debt Avalanche strategy focuses purely on mathematics. You list all your debts and allocate every extra dollar to the account with the <strong>highest interest rate</strong> first, while making minimum payments on the rest. This method ensures you pay the absolute minimum amount of total interest to the financial institutions.
+                            </p>
+                        </div>
+
+                        <div class="bg-light p-6 rounded-xl border border-gray-100 mb-8">
+                            <h3 class="text-xl font-bold text-navy mb-3 flex items-center">
+                                <svg class="w-6 h-6 text-emerald mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                                The Debt Snowball Method
+                            </h3>
+                            <p class="text-base m-0">
+                                The Debt Snowball strategy focuses on psychology and motivation. You target the card with the <strong>smallest overall balance</strong> first. Once paid off, you roll that monthly payment amount into the next smallest balance. Gaining quick wins builds the momentum necessary to stick with the plan long-term.
+                            </p>
+                        </div>
+
+                        <div class="bg-navy/5 border-l-4 border-navy p-5 rounded-r-lg">
+                            <p class="text-sm text-navy font-medium m-0">
+                                <strong>Insight:</strong> Credit card interest is generally calculated on a daily basis. This means every day you carry a balance, you are charged interest on the previous day's interest. Making multiple smaller payments throughout the month (e.g., bi-weekly) lowers your average daily balance and saves you money.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-1">
+                       <!-- <div class="w-full h-[250px] ad-placeholder rounded-2xl shadow-sm mt-8">
+                        <span>Native Advertisement <br> <span class="text-xs font-normal">High Intent Zone (e.g., Debt Consolidation Loans)</span></span>
+                    </div> !-->
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="py-20 bg-light">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-extrabold text-navy mb-4">Frequently Asked Questions</h2>
+                    <p class="text-gray-600">Common questions regarding credit card repayment and interest calculation.</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <details class="group bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden" open>
+                        <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-navy hover:bg-gray-50 transition-colors">
+                            <span class="text-lg">Is credit card interest compounded daily or monthly?</span>
+                            <span class="transition group-open:rotate-180 text-emerald bg-emerald/10 p-1 rounded-full">
+                                <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M19 9l-7 7-7-7"></path></svg>
+                            </span>
+                        </summary>
+                        <div class="text-gray-600 px-6 pb-6 text-base border-t border-gray-100 pt-4 leading-relaxed">
+                            Most credit card issuers compound interest on a daily basis using the average daily balance method. This means interest is added to your principal daily, increasing the total amount that accrues interest the following day. This calculator provides a highly accurate monthly estimation based on standard industry practices.
+                        </div>
+                    </details>
+
+                    <details class="group bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+                        <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-navy hover:bg-gray-50 transition-colors">
+                            <span class="text-lg">How does making extra payments affect my timeline?</span>
+                            <span class="transition group-open:rotate-180 text-emerald bg-emerald/10 p-1 rounded-full">
+                                <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M19 9l-7 7-7-7"></path></svg>
+                            </span>
+                        </summary>
+                        <div class="text-gray-600 px-6 pb-6 text-base border-t border-gray-100 pt-4 leading-relaxed">
+                            Making extra payments directly reduces your principal balance immediately. Because future interest is calculated based on your current balance, lowering that balance quickly means you pay significantly less interest over the life of the debt, often shaving months or years off your timeline.
+                        </div>
+                    </details>
+
+                    <details class="group bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+                        <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-navy hover:bg-gray-50 transition-colors">
+                            <span class="text-lg">Should I consider a personal loan for consolidation?</span>
+                            <span class="transition group-open:rotate-180 text-emerald bg-emerald/10 p-1 rounded-full">
+                                <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M19 9l-7 7-7-7"></path></svg>
+                            </span>
+                        </summary>
+                        <div class="text-gray-600 px-6 pb-6 text-base border-t border-gray-100 pt-4 leading-relaxed">
+                            Debt consolidation loans can be highly effective if you secure an interest rate that is significantly lower than your current credit card APRs. This reduces the portion of your payment lost to interest, allowing more money to hit the principal. However, success requires the discipline to avoid accruing new debt on the cleared cards.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-navy pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12 border-b border-navyLight pb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <span class="text-2xl font-bold tracking-tight text-white mb-4 block">
+                        Debt<span class="text-emerald">Free</span>Calc
+                    </span>
+                    <p class="text-gray-400 text-sm max-w-sm leading-relaxed">
+                        Providing consumers with clear, mathematical tools to build better financial futures. Take control of your debt today.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4 tracking-wide uppercase text-sm">Resources</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><button class="footer-modal-trigger" data-modal="consolidation-modal">Debt Consolidation</button></li>
+                        <li><button class="footer-modal-trigger" data-modal="transfer-modal">Balance Transfers</button></li>
+                        <li><button class="footer-modal-trigger" data-modal="credit-modal">Credit Score Guide</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4 tracking-wide uppercase text-sm">Legal</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><button class="footer-modal-trigger" data-modal="privacy-modal">Privacy Policy</button></li>
+                        <li><button class="footer-modal-trigger" data-modal="terms-modal">Terms of Service</button></li>
+                        <li><button class="footer-modal-trigger" data-modal="cookie-modal">Cookie Policy</button></li>
+                    </ul>
+                </div>
+            </div>
+            <dialog id="consolidation-modal" class="custom-modal">
+    <div class="modal-container">
+        <header class="modal-header">
+            <h2>Debt Consolidation Guide</h2>
+            <button class="modal-close" aria-label="Close modal">&times;</button>
+        </header>
+        <section class="modal-body">
+            <h3>What is Debt Consolidation?</h3>
+            <p>Debt consolidation involves taking out a new loan to pay off multiple existing debts. This leaves you with just one monthly payment, ideally at a lower interest rate.</p>
+            <h3>Pros and Cons</h3>
+            <p>While it simplifies payments and can lower your APR, it requires strict financial discipline to avoid racking up balances on the newly cleared credit cards.</p>
+        </section>
+    </div>
+</dialog>
+
+<dialog id="transfer-modal" class="custom-modal">
+    <div class="modal-container">
+        <header class="modal-header">
+            <h2>Balance Transfers</h2>
+            <button class="modal-close" aria-label="Close modal">&times;</button>
+        </header>
+        <section class="modal-body">
+            <h3>The 0% APR Strategy</h3>
+            <p>Many credit cards offer a 0% introductory APR on balance transfers for 12 to 21 months. This allows 100% of your payment to go directly toward the principal.</p>
+            <h3>Things to Watch Out For</h3>
+            <p>Always factor in the balance transfer fee (typically 3% to 5% of the total amount) and ensure you can pay off the balance before the promotional period ends and standard rates apply.</p>
+        </section>
+    </div>
+</dialog>
+
+<dialog id="credit-modal" class="custom-modal">
+    <div class="modal-container">
+        <header class="modal-header">
+            <h2>Credit Score Guide</h2>
+            <button class="modal-close" aria-label="Close modal">&times;</button>
+        </header>
+        <section class="modal-body">
+            <h3>How Your Score is Calculated</h3>
+            <p>Your FICO score is determined by five key factors: Payment History (35%), Amounts Owed (30%), Length of Credit History (15%), New Credit (10%), and Credit Mix (10%).</p>
+            <h3>Credit Utilization</h3>
+            <p>The amount of debt you carry compared to your available credit limits is your utilization ratio. Keeping this below 30% is crucial for maintaining a healthy credit score.</p>
+        </section>
+    </div>
+</dialog>
+
+
+<dialog id="privacy-modal" class="custom-modal">
+    <div class="modal-container">
+        <header class="modal-header">
+            <h2>Privacy Policy</h2>
+            <button class="modal-close" aria-label="Close modal">&times;</button>
+        </header>
+        <section class="modal-body">
+            <h3>1. Information We Collect</h3>
+            <p>Since this is a client-side calculator, we do not collect or store your financial data. Any tracking is strictly for site analytics.</p>
+            
+            <h3>2. Use of Cookies</h3>
+            <p>We use standard functional cookies to ensure the website operates correctly...</p>
+        </section>
+    </div>
+</dialog>
+
+<dialog id="terms-modal" class="custom-modal">
+    <div class="modal-container">
+        <header class="modal-header">
+            <h2>Terms of Service</h2>
+            <button class="modal-close" aria-label="Close modal">&times;</button>
+        </header>
+        <section class="modal-body">
+            <h3>1. Educational Purposes Only</h3>
+            <p>The calculators and information provided on DebtFreeCalc are for educational and informational purposes only. They do not constitute professional financial advice.</p>
+            <h3>2. User Responsibilities</h3>
+            <p>Users are responsible for verifying their own financial data and consulting with a certified financial planner before making major financial decisions.</p>
+        </section>
+    </div>
+</dialog>
+
+<dialog id="cookie-modal" class="custom-modal">
+    <div class="modal-container">
+        <header class="modal-header">
+            <h2>Cookie Policy</h2>
+            <button class="modal-close" aria-label="Close modal">&times;</button>
+        </header>
+        <section class="modal-body">
+            <h3>How We Use Cookies</h3>
+            <p>We use essential cookies to ensure the basic functionality of the website. We do not use tracking cookies to sell your data to third-party advertisers.</p>
+            <h3>Managing Preferences</h3>
+            <p>You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, some parts of our site may not function properly.</p>
+        </section>
+    </div>
+</dialog>
+            <div class="text-xs text-gray-400 leading-relaxed mb-8 bg-navyLight/20 p-5 rounded-lg border border-navyLight/50">
+                <strong class="text-gray-300">Financial Disclaimer:</strong> The information and interactive calculators provided on this website are made available to you as self-help tools for your independent use and are for educational purposes only. They do not constitute financial, legal, or tax advice. We cannot and do not guarantee their applicability or accuracy in regards to your individual circumstances. All examples are hypothetical and are for illustrative purposes. We encourage you to seek personalized advice from qualified professionals regarding all personal finance issues. Actual compounding methods and fee structures may vary by financial institution.
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2026 DebtFreeCalc. All rights reserved.</p>
+                <div class="mt-4 md:mt-0 space-x-4">
+                    <!-- <a href="#" class="hover:text-white transition-colors">Twitter</a>
+                    <a href="#" class="hover:text-white transition-colors">LinkedIn</a> !-->
+                </div>
+            </div>
+        </div>
+
+
+    </footer>
+
+    <script src="script.js" defer></script>
+
+
+</body>
+</html>

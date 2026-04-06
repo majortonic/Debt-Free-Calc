@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0B2545;
+  --color-navyLight: #133B6B;
+  --color-emerald: #20BF55;
+  --color-emeraldHover: #1ba347;
+  --color-light: #F8F9FA;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+/* Base Typography */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body { 
+    font-family: 'Inter', sans-serif; 
+}
+
+/* FAQ Accordion Styling */
+details > summary { 
+    list-style: none; 
+}
+
+details > summary::-webkit-details-marker { 
+    display: none; 
+}
+
+/* AdSense Placeholder Styling */
+.ad-placeholder {
+    background-color: #f3f4f6;
+    border: 2px dashed #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.ad-placeholder::after {
+    content: "AdSense Space";
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: #cbd5e1;
+    color: #475569;
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-bottom-right-radius: 4px;
+}
+
+/* Custom Range Slider */
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: #20BF55;
+    cursor: pointer;
+    margin-top: -8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.1s;
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+    background: #e2e8f0;
+    border-radius: 2px;
+}
+/* =========================================
+   Footer Modal Triggers
+========================================= */
+.footer-modal-trigger {
+    background: none;
+    border: none;
+    color: #9ca3af; 
+    cursor: pointer;
+    padding: 0;
+    font-size: 0.875rem; 
+    text-align: left;
+    transition: color 0.2s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.footer-modal-trigger:hover {
+    color: #20BF55; 
+}
+
+/* =========================================
+   Dialog Base & Backdrop
+========================================= */
+.custom-modal {
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    width: 90%;
+    max-width: 600px;
+    margin: auto;
+}
+
+.custom-modal::backdrop {
+    background: rgba(11, 37, 69, 0.7); 
+    backdrop-filter: blur(4px);
+}
+
+/* =========================================
+   Modal Layout & Content
+========================================= */
+.modal-container {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    background-color: #F8F9FA; 
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #0B2545; 
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #6b7280;
+    line-height: 1;
+    padding: 0 0.5rem;
+}
+
+.modal-close:hover {
+    color: #ef4444;
+}
+
+.modal-body {
+    padding: 1.5rem;
+    max-height: 60vh;
+    overflow-y: auto;
+    color: #4b5563;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.modal-body h3 {
+    color: #133B6B; 
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.modal-body h3:first-child {
+    margin-top: 0;
+}
