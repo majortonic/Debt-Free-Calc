@@ -5,74 +5,81 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Credit Card Payoff Calculator | DebtFreeCalc</title>
     <meta name="description" content="Use our free credit card payoff calculator to find your debt-free date, explore strategies, and see how much interest you can save.">
+    
     <meta property="og:type" content="website">
-<meta property="og:url" content="https://debt-free-calc.netlify.app/">
-<meta property="og:title" content="Credit Card Payoff Calculator | DebtFreeCalc">
-<meta property="og:description" content="Find your exact debt-free date. Adjust your monthly payments to see how quickly you can eliminate your debt and how much interest you can save.">
-<meta property="og:image" content="https://debt-free-calc.netlify.app/social-share.png">
+    <meta property="og:url" content="https://debtfreecalc.netlify.app/">
+    <meta property="og:title" content="Credit Card Payoff Calculator | DebtFreeCalc">
+    <meta property="og:description" content="Find your exact debt-free date. Adjust your monthly payments to see how quickly you can eliminate your debt and how much interest you can save.">
+    <meta property="og:image" content="https://debtfreecalc.netlify.app/social-share.png">
 
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://debt-free-calc.netlify.app/">
-<meta name="twitter:title" content="Credit Card Payoff Calculator | DebtFreeCalc">
-<meta name="twitter:description" content="Find your exact debt-free date. Adjust your monthly payments to see how quickly you can eliminate your debt and how much interest you can save.">
-<meta name="twitter:image" content="https://debt-free-calc.netlify.app/social-share.png">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://debtfreecalc.netlify.app/">
+    <meta name="twitter:title" content="Credit Card Payoff Calculator | DebtFreeCalc">
+    <meta name="twitter:description" content="Find your exact debt-free date. Adjust your monthly payments to see how quickly you can eliminate your debt and how much interest you can save.">
+    <meta name="twitter:image" content="https://debtfreecalc.netlify.app/social-share.png">
     
-    
-    
-    
-    <link rel="stylesheet" href="tailwind.css">
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [{
-        "@type": "Question",
-        "name": "Is credit card interest compounded daily or monthly?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Most credit card issuers compound interest on a daily basis using the average daily balance method. This means interest is added to your principal daily, increasing the total amount that accrues interest the following day."
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0B2545',
+                        navyLight: '#133B6B',
+                        emerald: '#20BF55',
+                        emeraldHover: '#1ba347',
+                        light: '#F8F9FA',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
         }
-      }, {
-        "@type": "Question",
-        "name": "How does making extra payments affect my timeline?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Making extra payments directly reduces your principal balance faster. Because interest is calculated based on your balance, lowering it quickly means you pay less interest over time and reach your debt-free date months or even years sooner."
-        }
-      }, {
-        "@type": "Question",
-        "name": "What is the difference between the Debt Snowball and Debt Avalanche methods?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The Debt Snowball method focuses on paying off the smallest balances first to build momentum. The Debt Avalanche method targets the highest interest rate debt first, which ultimately saves you the most money in interest payments."
-        }
-      }]
-    }
     </script>
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 </head>
 <body class="bg-light text-gray-800 antialiased selection:bg-emerald selection:text-white">
 
     <header class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
+                
                 <div class="flex-shrink-0 flex items-center">
-                    <a href="#" class="text-xl font-bold tracking-tight text-navy">
+                    <a href="index.html" class="text-xl font-bold tracking-tight text-navy">
                         Debt<span class="text-emerald">Free</span>Calc
                     </a>
                 </div>
-                <nav class="hidden md:flex space-x-8">
-                    <a href="#calculator" class="text-sm font-medium text-gray-600 hover:text-emerald transition-colors">Calculator</a>
-                    <a href="#strategies" class="text-sm font-medium text-gray-600 hover:text-emerald transition-colors">Strategies</a>
-                    <a href="#faq" class="text-sm font-medium text-gray-600 hover:text-emerald transition-colors">FAQ</a>
+                
+                <nav class="hidden md:flex space-x-8 items-center">
+                    
+                    <div class="relative" id="tools-dropdown-container">
+                        <button id="tools-menu-button" class="text-sm font-medium text-gray-600 hover:text-emerald transition-colors flex items-center gap-1 py-4">
+                            Tools
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        
+                        <div id="tools-dropdown-menu" class="hidden absolute left-0 top-full mt-1 w-56 bg-white border border-gray-100 rounded-xl shadow-xl z-50 overflow-hidden">
+                            <div class="py-2 flex flex-col">
+                                <a href="index.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-emerald/10 hover:text-emerald transition-colors font-medium whitespace-nowrap">Credit Card Payoff</a>
+                                <a href="consolidation.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-emerald/10 hover:text-emerald transition-colors font-medium whitespace-nowrap">Debt Consolidation</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="index.html#strategies" class="text-sm font-medium text-gray-600 hover:text-emerald transition-colors">Strategies</a>
+                    <a href="index.html#faq" class="text-sm font-medium text-gray-600 hover:text-emerald transition-colors">FAQ</a>
                 </nav>
+                
                 <div class="flex items-center">
-                    <a href="#calculator" class="hidden md:inline-flex items-center justify-center px-5 py-2 border border-transparent text-sm font-bold rounded-md text-white bg-navy hover:bg-navyLight transition-colors shadow-md shadow-navy/20">
+                    <a href="index.html#calculator" class="hidden md:inline-flex items-center justify-center px-5 py-2 border border-transparent text-sm font-bold rounded-md text-white bg-navy hover:bg-navyLight transition-colors shadow-md shadow-navy/20">
                         Calculate Now
                     </a>
                 </div>
+
             </div>
         </div>
     </header>
@@ -91,7 +98,7 @@
             </div>
 
             <div class="w-full max-w-4xl mx-auto mb-10 flex justify-center items-center overflow-hidden">
-   <!-- <a href="https://rs3designz--leadsclick.thrivecart.com/kdspy-v5/" target="_blank"><img src="https://spark.thrivecart.com/1280x0/https%3A%2F%2Fthrivecart.s3.amazonaws.com%2Fuser_assets%2FMF3ST16R%2Fproducts%2F33%2F80342728x90-1568886613.gif" alt="KDSPY Pro" /></a> !-->
+    <h3 class="text-sm font-normal text-navy-300 mb-1 uppercase tracking-wider">                       <a href="https://www.anrdoezrs.net/click-101720591-17138841" target="_blank">Maximize your Credit Score and Safeguard your Privacy for Only $1 for Your First Seven Days</a><img src="https://www.lduhtrp.net/image-101720591-17138841" width="1" height="1" border="0"/></h3>
 </div>
 
 
@@ -193,9 +200,10 @@
                         </div>
                     </div>
 
- <!-- <div class="w-full h-[250px] ad-placeholder rounded-2xl shadow-sm mt-8">
-                        <span>Native Advertisement <br> <span class="text-xs font-normal">High Intent Zone (e.g., Debt Consolidation Loans)</span></span> 
-                    </div> !-->
+ <div class="w-full h-[250px] ad-placeholder rounded-2xl shadow-sm mt-8">
+                        <a href="https://www.jdoqocy.com/r098iqzwqyDFEFLGEJNFDFKNMFLGL" target="_blank">
+<img src="https://www.ftjcfx.com/8g104drvjpn8A9AGB9EIA8AFIHAGBG" alt="" border="0"/></a>
+                    </div>
 
                 </div>
             </div>
@@ -317,14 +325,14 @@
                     </ul>
                 </div>
 
-                <div>
-                    <h4 class="text-white font-semibold mb-4 tracking-wide uppercase text-sm">Legal</h4>
-                    <ul class="space-y-3 text-sm text-gray-400">
-                        <li><button class="footer-modal-trigger" data-modal="privacy-modal">Privacy Policy</button></li>
-                        <li><button class="footer-modal-trigger" data-modal="terms-modal">Terms of Service</button></li>
-                        <li><button class="footer-modal-trigger" data-modal="cookie-modal">Cookie Policy</button></li>
-                    </ul>
-                </div>
+                 <div>
+    <h4 class="text-white font-semibold mb-4 tracking-wide uppercase text-sm">Legal</h4>
+    <ul class="space-y-3 text-sm text-gray-400">
+        <li><a href="privacy-policy.html" class="hover:text-emerald transition-colors">Privacy Policy</a></li>
+        <li><a href="terms-of-service.html" class="hover:text-emerald transition-colors">Terms of Service</a></li>
+        <li><a href="cookie-policy.html" class="hover:text-emerald transition-colors">Cookie Policy</a></li>
+    </ul>
+</div>
             </div>
             <dialog id="consolidation-modal" class="custom-modal">
     <div class="modal-container">
@@ -372,51 +380,12 @@
 </dialog>
 
 
-<dialog id="privacy-modal" class="custom-modal">
-    <div class="modal-container">
-        <header class="modal-header">
-            <h2>Privacy Policy</h2>
-            <button class="modal-close" aria-label="Close modal">&times;</button>
-        </header>
-        <section class="modal-body">
-            <h3>1. Information We Collect</h3>
-            <p>Since this is a client-side calculator, we do not collect or store your financial data. Any tracking is strictly for site analytics.</p>
-            
-            <h3>2. Use of Cookies</h3>
-            <p>We use standard functional cookies to ensure the website operates correctly...</p>
-        </section>
-    </div>
-</dialog>
 
-<dialog id="terms-modal" class="custom-modal">
-    <div class="modal-container">
-        <header class="modal-header">
-            <h2>Terms of Service</h2>
-            <button class="modal-close" aria-label="Close modal">&times;</button>
-        </header>
-        <section class="modal-body">
-            <h3>1. Educational Purposes Only</h3>
-            <p>The calculators and information provided on DebtFreeCalc are for educational and informational purposes only. They do not constitute professional financial advice.</p>
-            <h3>2. User Responsibilities</h3>
-            <p>Users are responsible for verifying their own financial data and consulting with a certified financial planner before making major financial decisions.</p>
-        </section>
-    </div>
-</dialog>
 
-<dialog id="cookie-modal" class="custom-modal">
-    <div class="modal-container">
-        <header class="modal-header">
-            <h2>Cookie Policy</h2>
-            <button class="modal-close" aria-label="Close modal">&times;</button>
-        </header>
-        <section class="modal-body">
-            <h3>How We Use Cookies</h3>
-            <p>We use essential cookies to ensure the basic functionality of the website. We do not use tracking cookies to sell your data to third-party advertisers.</p>
-            <h3>Managing Preferences</h3>
-            <p>You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, some parts of our site may not function properly.</p>
-        </section>
-    </div>
-</dialog>
+
+            <div class="text-xs text-gray-400 leading-relaxed mb-4 bg-navyLight/10 p-5 rounded-lg border border-navyLight/30">
+    <strong class="text-gray-300">Affiliate Disclosure:</strong> Some links on this site may be affiliate links. If you click these links and make a purchase or register for a service, we may earn a small commission at no additional cost to you. This supports the maintenance of our free tools. We also display advertisements via third-party networks. For more information on how data is collected, please review our Privacy Policy.
+</div>
             <div class="text-xs text-gray-400 leading-relaxed mb-8 bg-navyLight/20 p-5 rounded-lg border border-navyLight/50">
                 <strong class="text-gray-300">Financial Disclaimer:</strong> The information and interactive calculators provided on this website are made available to you as self-help tools for your independent use and are for educational purposes only. They do not constitute financial, legal, or tax advice. We cannot and do not guarantee their applicability or accuracy in regards to your individual circumstances. All examples are hypothetical and are for illustrative purposes. We encourage you to seek personalized advice from qualified professionals regarding all personal finance issues. Actual compounding methods and fee structures may vary by financial institution.
             </div>

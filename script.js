@@ -236,3 +236,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+// Tools Dropdown Click Toggle
+const toolsButton = document.getElementById('tools-menu-button');
+const toolsMenu = document.getElementById('tools-dropdown-menu');
+
+if (toolsButton && toolsMenu) {
+    // Toggle menu when clicking the "Tools" button
+    toolsButton.addEventListener('click', function(e) {
+        e.stopPropagation(); // Prevents the click from instantly closing the menu
+        toolsMenu.classList.toggle('hidden');
+    });
+
+    // Close the menu automatically if the user clicks anywhere else on the screen
+    document.addEventListener('click', function(e) {
+        if (!toolsButton.contains(e.target) && !toolsMenu.contains(e.target)) {
+            toolsMenu.classList.add('hidden');
+        }
+    });
+}

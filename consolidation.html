@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debt Consolidation Savings Calculator | DebtFreeCalc</title>
+    <meta name="description" content="Use our free debt consolidation calculator to see how much interest you can save by lowering your APR.">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://debt-free-calc.netlify.app/consolidation.html">
+    <meta property="og:title" content="Debt Consolidation Savings Calculator | DebtFreeCalc">
+    <meta property="og:description" content="See how much interest you can save by lowering your APR with our consolidation calculator.">
+    <meta property="og:image" content="https://debt-free-calc.netlify.app/social-share.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://debt-free-calc.netlify.app/consolidation.html">
+    <meta name="twitter:title" content="Debt Consolidation Savings Calculator | DebtFreeCalc">
+    <meta name="twitter:description" content="See how much interest you can save by lowering your APR with our consolidation calculator.">
+    <meta name="twitter:image" content="https://debt-free-calc.netlify.app/social-share.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0B2545',
+                        navyLight: '#133B6B',
+                        emerald: '#20BF55',
+                        emeraldHover: '#1ba347',
+                        light: '#F8F9FA',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+</head>
+<body class="bg-light text-gray-800 antialiased selection:bg-emerald selection:text-white">
+
+   <header class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            
+            <div class="flex-shrink-0 flex items-center">
+                <a href="index.html" class="text-xl font-bold tracking-tight text-navy">
+                    Debt<span class="text-emerald">Free</span>Calc
+                </a>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8 items-center">
+                
+                <div class="relative" id="tools-dropdown-container">
+                    <button id="tools-menu-button" class="text-sm font-medium text-gray-600 hover:text-emerald transition-colors flex items-center gap-1 py-4">
+                        Tools
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    
+                    <div id="tools-dropdown-menu" class="hidden absolute left-0 top-full mt-1 w-56 bg-white border border-gray-100 rounded-xl shadow-xl z-50 overflow-hidden">
+                        <div class="py-2 flex flex-col">
+                            <a href="index.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-emerald/10 hover:text-emerald transition-colors font-medium whitespace-nowrap">Credit Card Payoff</a>
+                            <a href="consolidation.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-emerald/10 hover:text-emerald transition-colors font-medium whitespace-nowrap">Debt Consolidation</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="index.html#strategies" class="text-sm font-medium text-gray-600 hover:text-emerald transition-colors">Strategies</a>
+                <a href="index.html#faq" class="text-sm font-medium text-gray-600 hover:text-emerald transition-colors">FAQ</a>
+            </nav>
+            
+            <div class="flex items-center">
+                <a href="index.html#calculator" class="hidden md:inline-flex items-center justify-center px-5 py-2 border border-transparent text-sm font-bold rounded-md text-white bg-navy hover:bg-navyLight transition-colors shadow-md shadow-navy/20">
+                    Calculate Now
+                </a>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+    <main class="pt-24 pb-16">
+        <section id="consolidation-calc" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+                <div class="bg-navy p-6 md:p-8 text-center text-white">
+                    <h2 class="text-2xl md:text-3xl font-extrabold mb-2">Debt Consolidation Calculator</h2>
+                    <p class="text-emerald font-medium">See how much you could save with a lower interest rate.</p>
+                </div>
+
+                <div class="p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div>
+                            <label for="totalDebt" class="block text-sm font-semibold text-gray-700 mb-1">Total Credit Card Debt ($)</label>
+                            <input type="number" id="totalDebt" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald focus:border-emerald transition-colors" placeholder="e.g. 10000" min="0">
+                        </div>
+                        <div>
+                            <label for="currentApr" class="block text-sm font-semibold text-gray-700 mb-1">Current Average APR (%)</label>
+                            <input type="number" id="currentApr" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald focus:border-emerald transition-colors" placeholder="e.g. 24.99" min="0" step="0.1">
+                        </div>
+                        <div>
+                            <label for="newApr" class="block text-sm font-semibold text-gray-700 mb-1">New Consolidation APR (%)</label>
+                            <input type="number" id="newApr" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald focus:border-emerald transition-colors" placeholder="e.g. 10.5" min="0" step="0.1">
+                        </div>
+                        <div>
+                            <label for="loanTerm" class="block text-sm font-semibold text-gray-700 mb-1">New Loan Term (Months)</label>
+                            <input type="number" id="loanTerm" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald focus:border-emerald transition-colors" placeholder="e.g. 36" min="1">
+                        </div>
+                        <button id="calculateConsolidation" class="w-full bg-emerald hover:bg-emeraldHover text-white font-bold py-4 rounded-lg transition-colors shadow-lg shadow-emerald/30">
+                            Calculate Savings
+                        </button>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-6 border border-gray-200 flex flex-col justify-center">
+                        <h3 class="text-lg font-bold text-navy mb-6 text-center border-b border-gray-200 pb-3">Your Potential Savings</h3>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <p class="text-sm text-gray-500 font-medium">New Monthly Payment</p>
+                                <p id="newPayment" class="text-3xl font-extrabold text-navy">$0.00</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 font-medium">Total Interest on New Loan</p>
+                                <p id="newTotalInterest" class="text-2xl font-bold text-gray-700">$0.00</p>
+                            </div>
+                            <div class="bg-emerald/10 p-4 rounded-lg border border-emerald/20">
+                                <p class="text-sm text-emerald font-bold uppercase tracking-wide">Estimated Interest Saved</p>
+                                <p id="interestSaved" class="text-3xl font-extrabold text-emerald mt-1">$0.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-navy pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12 border-b border-navyLight pb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <span class="text-2xl font-bold tracking-tight text-white mb-4 block">
+                        Debt<span class="text-emerald">Free</span>Calc
+                    </span>
+                    <p class="text-gray-400 text-sm max-w-sm leading-relaxed">
+                        Providing consumers with clear, mathematical tools to build better financial futures. Take control of your debt today.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4 tracking-wide uppercase text-sm">Resources</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><button class="footer-modal-trigger hover:text-emerald transition-colors" data-modal="consolidation-modal">Debt Consolidation</button></li>
+                        <li><button class="footer-modal-trigger hover:text-emerald transition-colors" data-modal="transfer-modal">Balance Transfers</button></li>
+                        <li><button class="footer-modal-trigger hover:text-emerald transition-colors" data-modal="credit-modal">Credit Score Guide</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4 tracking-wide uppercase text-sm">Legal</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="privacy-policy.html" class="hover:text-emerald transition-colors">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html" class="hover:text-emerald transition-colors">Terms of Service</a></li>
+                        <li><a href="cookie-policy.html" class="hover:text-emerald transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <dialog id="consolidation-modal" class="custom-modal">
+                <div class="modal-container">
+                    <header class="modal-header">
+                        <h2>Debt Consolidation Guide</h2>
+                        <button class="modal-close" aria-label="Close modal">&times;</button>
+                    </header>
+                    <section class="modal-body">
+                        <h3>What is Debt Consolidation?</h3>
+                        <p>Debt consolidation involves taking out a new loan to pay off multiple existing debts. This leaves you with just one monthly payment, ideally at a lower interest rate.</p>
+                        <h3>Pros and Cons</h3>
+                        <p>While it simplifies payments and can lower your APR, it requires strict financial discipline to avoid racking up balances on the newly cleared credit cards.</p>
+                    </section>
+                </div>
+            </dialog>
+
+            <dialog id="transfer-modal" class="custom-modal">
+                <div class="modal-container">
+                    <header class="modal-header">
+                        <h2>Balance Transfers</h2>
+                        <button class="modal-close" aria-label="Close modal">&times;</button>
+                    </header>
+                    <section class="modal-body">
+                        <h3>The 0% APR Strategy</h3>
+                        <p>Many credit cards offer a 0% introductory APR on balance transfers for 12 to 21 months. This allows 100% of your payment to go directly toward the principal.</p>
+                        <h3>Things to Watch Out For</h3>
+                        <p>Always factor in the balance transfer fee (typically 3% to 5% of the total amount) and ensure you can pay off the balance before the promotional period ends and standard rates apply.</p>
+                    </section>
+                </div>
+            </dialog>
+
+            <dialog id="credit-modal" class="custom-modal">
+                <div class="modal-container">
+                    <header class="modal-header">
+                        <h2>Credit Score Guide</h2>
+                        <button class="modal-close" aria-label="Close modal">&times;</button>
+                    </header>
+                    <section class="modal-body">
+                        <h3>How Your Score is Calculated</h3>
+                        <p>Your FICO score is determined by five key factors: Payment History (35%), Amounts Owed (30%), Length of Credit History (15%), New Credit (10%), and Credit Mix (10%).</p>
+                        <h3>Credit Utilization</h3>
+                        <p>The amount of debt you carry compared to your available credit limits is your utilization ratio. Keeping this below 30% is crucial for maintaining a healthy credit score.</p>
+                    </section>
+                </div>
+            </dialog>
+
+            <div class="text-xs text-gray-400 leading-relaxed mb-4 bg-navyLight/10 p-5 rounded-lg border border-navyLight/30">
+                <strong class="text-gray-300">Affiliate Disclosure:</strong> Some links on this site may be affiliate links. If you click these links and make a purchase or register for a service, we may earn a small commission at no additional cost to you. This supports the maintenance of our free tools. We also display advertisements via third-party networks. For more information on how data is collected, please review our Privacy Policy.
+            </div>
+            
+            <div class="text-xs text-gray-400 leading-relaxed mb-8 bg-navyLight/20 p-5 rounded-lg border border-navyLight/50">
+                <strong class="text-gray-300">Financial Disclaimer:</strong> The information and interactive calculators provided on this website are made available to you as self-help tools for your independent use and are for educational purposes only. They do not constitute financial, legal, or tax advice. We cannot and do not guarantee their applicability or accuracy in regards to your individual circumstances. All examples are hypothetical and are for illustrative purposes. We encourage you to seek personalized advice from qualified professionals regarding all personal finance issues. Actual compounding methods and fee structures may vary by financial institution.
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2026 DebtFreeCalc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="consolidation-script.js" defer></script>
+
+</body>
+</html>
