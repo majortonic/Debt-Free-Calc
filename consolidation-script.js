@@ -89,3 +89,28 @@ if (toolsButton && toolsMenu) {
         }
     });
 }
+/* Mobile Menu Toggle Logic */
+const mobileMenuBtn = document.getElementById('mobile-menu-button');
+const mobileMenuPanel = document.getElementById('mobile-menu-panel');
+const iconMenuOpen = document.getElementById('icon-menu-open');
+const iconMenuClose = document.getElementById('icon-menu-close');
+
+if (mobileMenuBtn && mobileMenuPanel) {
+    mobileMenuBtn.addEventListener('click', () => {
+        // Toggle the dropdown panel
+        mobileMenuPanel.classList.toggle('hidden');
+        // Swap the hamburger icon with the X icon
+        iconMenuOpen.classList.toggle('hidden');
+        iconMenuClose.classList.toggle('hidden');
+    });
+
+    // Automatically close the mobile menu when a link inside it is clicked
+    const mobileLinks = mobileMenuPanel.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenuPanel.classList.add('hidden');
+            iconMenuOpen.classList.remove('hidden');
+            iconMenuClose.classList.add('hidden');
+        });
+    });
+}

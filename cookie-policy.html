@@ -33,6 +33,7 @@
    <header class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16">
+            
             <div class="flex-shrink-0 flex items-center">
                 <a href="index.html" class="text-xl font-bold tracking-tight text-navy">
                     Debt<span class="text-emerald">Free</span>Calc
@@ -40,16 +41,15 @@
             </div>
             
             <nav class="hidden md:flex space-x-8 items-center">
-                
-                <div class="relative group py-4">
-                    <button class="text-sm font-medium text-gray-600 hover:text-emerald transition-colors inline-flex items-center">
+                <div class="relative" id="tools-dropdown-container">
+                    <button id="tools-menu-button" class="text-sm font-medium text-gray-600 hover:text-emerald transition-colors flex items-center gap-1 py-4">
                         Tools
-                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </button>
-                    <div class="absolute left-0 top-full mt-[-8px] w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 bg-white border border-gray-100 rounded-xl shadow-xl z-50 overflow-hidden">
-                        <div class="py-2">
-                            <a href="index.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-emerald/10 hover:text-emerald transition-colors font-medium">Credit Card Payoff</a>
-                            <a href="consolidation.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-emerald/10 hover:text-emerald transition-colors font-medium">Debt Consolidation</a>
+                    <div id="tools-dropdown-menu" class="hidden absolute left-0 top-full mt-1 w-56 bg-white border border-gray-100 rounded-xl shadow-xl z-50 overflow-hidden">
+                        <div class="py-2 flex flex-col">
+                            <a href="index.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-emerald/10 hover:text-emerald transition-colors font-medium whitespace-nowrap">Credit Card Payoff</a>
+                            <a href="consolidation.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-emerald/10 hover:text-emerald transition-colors font-medium whitespace-nowrap">Debt Consolidation</a>
                         </div>
                     </div>
                 </div>
@@ -58,11 +58,37 @@
                 <a href="index.html#faq" class="text-sm font-medium text-gray-600 hover:text-emerald transition-colors">FAQ</a>
             </nav>
             
-            <div class="flex items-center">
-                <a href="index.html#calculator" class="hidden md:inline-flex items-center justify-center px-5 py-2 border border-transparent text-sm font-bold rounded-md text-white bg-navy hover:bg-navyLight transition-colors shadow-md shadow-navy/20">
+            <div class="hidden md:flex items-center">
+                <a href="index.html#calculator" class="inline-flex items-center justify-center px-5 py-2 border border-transparent text-sm font-bold rounded-md text-white bg-navy hover:bg-navyLight transition-colors shadow-md shadow-navy/20">
                     Calculate Now
                 </a>
             </div>
+
+            <div class="flex items-center md:hidden">
+                <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-emerald hover:bg-gray-100 focus:outline-none transition-colors" aria-expanded="false">
+                    <span class="sr-only">Open main menu</span>
+                    <svg id="icon-menu-open" class="block h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="icon-menu-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="mobile-menu-panel" class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full left-0">
+        <div class="px-4 pt-2 pb-6 space-y-1 sm:px-3">
+            <div class="py-2 border-b border-gray-100 mb-2">
+                <p class="px-3 py-2 text-xs font-bold text-navy uppercase tracking-wider">Tools</p>
+                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-emerald hover:bg-emerald/5 transition-colors">Credit Card Payoff</a>
+                <a href="consolidation.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-emerald hover:bg-emerald/5 transition-colors">Debt Consolidation</a>
+            </div>
+            <a href="index.html#strategies" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-emerald hover:bg-emerald/5 transition-colors">Strategies</a>
+            <a href="index.html#faq" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-emerald hover:bg-emerald/5 transition-colors">FAQ</a>
+            <a href="index.html#calculator" class="block w-full text-center mt-4 px-5 py-3 border border-transparent text-base font-bold rounded-md text-white bg-navy hover:bg-navyLight shadow-md transition-colors">Calculate Now</a>
         </div>
     </div>
 </header>
@@ -111,5 +137,46 @@
         </div>
     </footer>
 
+    <script>
+        // Tools Dropdown Click Toggle
+        const toolsButton = document.getElementById('tools-menu-button');
+        const toolsMenu = document.getElementById('tools-dropdown-menu');
+
+        if (toolsButton && toolsMenu) {
+            toolsButton.addEventListener('click', function(e) {
+                e.stopPropagation(); 
+                toolsMenu.classList.toggle('hidden');
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!toolsButton.contains(e.target) && !toolsMenu.contains(e.target)) {
+                    toolsMenu.classList.add('hidden');
+                }
+            });
+        }
+
+        // Mobile Menu Toggle Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenuPanel = document.getElementById('mobile-menu-panel');
+        const iconMenuOpen = document.getElementById('icon-menu-open');
+        const iconMenuClose = document.getElementById('icon-menu-close');
+
+        if (mobileMenuBtn && mobileMenuPanel) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenuPanel.classList.toggle('hidden');
+                iconMenuOpen.classList.toggle('hidden');
+                iconMenuClose.classList.toggle('hidden');
+            });
+
+            const mobileLinks = mobileMenuPanel.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenuPanel.classList.add('hidden');
+                    iconMenuOpen.classList.remove('hidden');
+                    iconMenuClose.classList.add('hidden');
+                });
+            });
+        }
+    </script>
 </body>
 </html>
